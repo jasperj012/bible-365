@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>365 성경통독</title>
+<meta name="description" content="2027년 1년 성경통독표와 묵상 기록">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="성경통독">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#2C3180">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#F3F5FA;--card:#fff;--ink:#151A2D;--soft:#5A6278;--mute:#E4E8F1;--deep:#2C3180;--tint:#2C3180;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1220;--card:#1A1F33;--ink:#EEF1FA;--soft:#A9B1C8;--mute:#2B3149;--tint:#C3CCFF}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}html.big{font-size:19px}html.huge{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--deep);z-index:8}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+main{max-width:620px;margin:auto;padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+h1,h2{line-height:1.2;margin:0;letter-spacing:-.025em}h2{font-size:1.25rem;font-weight:800;margin:34px 0 12px}p{margin:6px 0}.soft{color:var(--soft);font-size:.9rem}
+.hero{position:relative;color:#fff;background:var(--deep);padding:calc(env(safe-area-inset-top) + 16px) 22px 176px;overflow:hidden;isolation:isolate}
+.hero.s{padding-bottom:164px}.hero>svg.sc{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero h1{font-size:2.35rem;font-weight:800}.hero h1 small{display:block;font-size:inherit}.hero p{font-weight:600;margin:0}.hero h1 .m{font-size:1.75rem;line-height:1.3}
+details{background:var(--card);border-radius:20px;margin-bottom:14px}summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px;cursor:pointer;font-weight:800}summary::-webkit-details-marker{display:none}summary svg{width:24px;flex:none;color:var(--tint)}summary span{flex:1;line-height:1.35}summary small{display:block;font-weight:500;color:var(--soft);font-size:.85rem}details[open] summary svg:last-child{transform:rotate(180deg)}details>div{padding:0 18px 18px}
+.val{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:700;font-size:.85rem;margin-top:16px}.val svg{width:34px;height:34px;display:block;margin:0 auto 4px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 -10px 12px}.top p{font-size:1rem}
+.arr{width:44px;height:44px;display:grid;place-items:center}.arr:disabled{opacity:.3}.arr svg{width:24px}
+.now{margin-top:12px;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:#151A2D;font-weight:700}
+.body{position:relative;background:var(--bg);border-radius:28px 28px 0 0;margin-top:-28px;padding:22px 18px 0}
+.sun{transform-box:fill-box;transform-origin:center}.rays{opacity:0;transform-box:fill-box;transform-origin:center}.lit .rays{opacity:.75}
+.pop .rays{animation:r .9s cubic-bezier(.2,.8,.2,1)}.pop .sun{animation:s .9s cubic-bezier(.2,.8,.2,1)}@keyframes r{from{opacity:0;transform:scale(.3) rotate(-50deg)}}@keyframes s{0%{transform:none}40%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.pop .rays,.pop .sun{animation:none}}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:20px}.week button{display:grid;justify-items:center;gap:5px;color:var(--soft);font-size:.8rem;padding:2px 0}
+.week b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:var(--ink);background:var(--mute)}.week .d b{background:var(--deep);color:#fff}.week [aria-current] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tint)}.week .t{color:var(--ink);font-weight:800}
+.ch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:18px;padding:10px 10px 10px 16px;margin-bottom:8px}
+.ch .n{font-size:1.65rem;font-weight:800;min-width:1.9em;letter-spacing:-.04em;color:var(--tint)}.ch .nm{flex:1;font-size:.88rem;line-height:1.3}.ch .nm i{display:block;font-style:normal;color:var(--soft);font-size:.8rem}
+.ch a{min-height:46px;padding:0 14px;display:flex;align-items:center;border-radius:23px;background:var(--mute);color:inherit;text-decoration:none;font-weight:700;font-size:.92rem}.ch a:active{background:var(--deep);color:#fff}
+.go{display:flex;width:100%;min-height:64px;align-items:center;justify-content:center;gap:12px;margin:18px 0 30px;border-radius:32px;background:var(--deep);color:#fff;font-size:1.12rem;font-weight:800}.go:active{opacity:.85}
+.go.on{background:var(--card);color:var(--tint);box-shadow:inset 0 0 0 2px var(--tint)}.go svg{width:26px}
+label{display:block;font-weight:800;font-size:1.1rem;margin:0 0 10px}
+textarea,main input[type=text],main input:not([type]){width:100%;background:var(--card);border:2px solid transparent;border-radius:20px;padding:16px 18px;font-size:max(16px,1rem);line-height:1.7;resize:vertical;display:block}textarea{min-height:170px}textarea:focus,main input[type=text],main input:not([type]):focus{outline:0;border-color:var(--tint)}::placeholder{color:var(--soft)}
+.months{display:flex;overflow-x:auto;gap:8px;margin:0 -18px 18px;padding:2px 18px;scrollbar-width:none}.months::-webkit-scrollbar{display:none}
+.months button{flex:none;width:68px;height:84px;border-radius:18px;color:#fff;font-weight:800;position:relative;overflow:hidden;isolation:isolate;text-align:left;padding:9px 10px;display:flex;align-items:flex-start}.months svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.months [aria-current]{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--tint);margin:0 4px}
+.months u{position:absolute;left:10px;right:10px;bottom:9px;height:5px;border-radius:3px;background:#0006;overflow:hidden}.months u i{display:block;height:100%;background:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}th{font-size:.78rem;font-weight:600;color:var(--soft);padding:2px 4px;text-align:left}th:nth-child(3){text-align:center}
+td{background:var(--card);padding:0}td:first-child{border-radius:16px 0 0 16px;text-align:center;line-height:1.15;font-size:.75rem;color:var(--soft)}td:first-child b{display:block;font-size:1.15rem;color:var(--ink)}td:last-child{border-radius:0 16px 16px 0}
+td button{width:100%;min-height:62px;padding:4px;text-align:left}td .rg{font-weight:800}.su td:first-child,.su td:first-child b{color:#C4314B}@media(prefers-color-scheme:dark){.su td:first-child,.su td:first-child b{color:#FF8FA1}}.cur td{box-shadow:inset 0 2px var(--tint),inset 0 -2px var(--tint)}
+.ck{width:34px;height:34px;border-radius:50%;margin:auto;display:grid;place-items:center;border:2px solid var(--soft)}.ck svg{width:20px;visibility:hidden}.ck.on{background:var(--deep);border-color:var(--deep);color:#fff}.ck.on svg{visibility:visible}
+.nt{font-size:.85rem;color:var(--soft)}.nt i{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;padding-right:10px}
+.thx{margin-top:34px}.thx label{font-size:1.2rem;line-height:1.45}
+.ring{display:flex;align-items:center;gap:20px;margin-top:8px}.ring svg{width:132px;flex:none}.ring b{font-size:1.5rem;display:block;line-height:1.25}
+.g{display:grid;grid-template-columns:2.7rem 1fr;gap:6px;align-items:center;font-size:.8rem;color:var(--soft)}.g div{display:grid;grid-template-columns:repeat(31,1fr);gap:2px}.g button{height:22px;border-radius:3px;background:var(--mute);min-width:0}.g button.t{box-shadow:0 0 0 2px var(--ink)}
+.panel{background:var(--card);border-radius:22px;padding:18px 16px}
+.shelf{display:flex;align-items:flex-end;gap:2px;height:92px;border-bottom:4px solid var(--mute);margin-bottom:20px}.shelf span{flex:1;border-radius:3px 3px 0 0;position:relative;overflow:hidden;background:var(--mute)}.shelf i{position:absolute;inset:auto 0 0}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:.88rem}.lg div{display:flex;align-items:center;gap:8px}.lg i{width:14px;height:14px;border-radius:4px;flex:none}.lg b{margin-left:auto}
+.late{display:flex;justify-content:space-between;width:100%;min-height:54px;align-items:center;padding:0 18px;background:var(--card);border-radius:16px;margin-bottom:6px}
+.btn{display:flex;align-items:center;width:100%;min-height:56px;border-radius:18px;background:var(--card);margin:8px 0;padding:10px 18px;font-weight:700;text-align:left}
+.seg{display:flex;background:var(--mute);border-radius:18px;padding:4px}.seg button{flex:1;min-height:48px;border-radius:15px;font-weight:700}.seg [aria-pressed=true]{background:var(--deep);color:#fff}
+.tip{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:20px;font-size:.95rem}.tip button,.tip a{min-height:44px;font-weight:800;color:var(--tint);display:inline-flex;align-items:center;text-decoration:none}
+ol{padding-left:1.3em;margin:0}li{margin:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(env(safe-area-inset-bottom) + 10px);z-index:5;pointer-events:none}
+nav>div{display:flex;max-width:440px;margin:auto;background:var(--card);border-radius:30px;padding:6px;box-shadow:0 6px 28px #10163a40;pointer-events:auto}
+nav button{flex:1;min-height:52px;border-radius:24px;color:var(--soft);font-size:12px;font-weight:700;display:grid;place-items:center;align-content:center;gap:2px}nav svg{width:23px;height:23px}nav [aria-current]{background:var(--deep);color:#fff}
+#msg{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 92px);margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px;text-align:center;z-index:9}#msg:empty{display:none}
+#rd{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}#rd::backdrop{background:var(--bg)}html.lock{overflow:hidden}
+.rh{position:sticky;top:0;background:var(--deep);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 14px;z-index:2}.rh .top{margin:0 0 8px}.rh .top h1{font-size:1.2rem}.rh .seg{background:#ffffff2b;max-width:620px;margin:auto}.rh .seg button{min-height:42px}.rh .seg [aria-pressed=true]{background:#fff;color:#151A2D}
+.tx{max-width:620px;margin:auto;padding:26px 22px calc(env(safe-area-inset-bottom) + 40px)}.sc2{font-size:1.16rem;line-height:1.9}.sc2 p,.sc2 div{margin:0 0 .55em}.sc2 .yv-vlbl{font-size:.68em;font-weight:700;color:var(--tint);vertical-align:.4em;margin-right:.35em}.sc2 .yv-h,.sc2 .s1,.sc2 .s2{font-weight:800;line-height:1.45;margin:1.3em 0 .5em}.sc2 .q1{padding-left:1em}.sc2 .q2{padding-left:2em}
+.cp{font-size:.8rem;color:var(--soft);border-top:1px solid var(--mute);margin-top:30px;padding-top:14px;white-space:pre-line}.er a{justify-content:center;color:inherit;text-decoration:none}
+</style>
+</head><body><main id="m"></main><nav id="n" aria-label="메뉴"></nav><dialog id="rd" aria-labelledby="rt"></dialog><div id="msg" role="status"></div>
+<script src="config.js"></script>
+<script>
+/* 통독 일정. 날짜별 본문만 고치면 됩니다. 예: "01-15":"창49-50, 욥1-2" */
+const PLAN={
+"01-01":"창1-4", "01-02":"창5-6", "01-03":"창7-8", "01-04":"창9-12", "01-05":"창13-16", "01-06":"창17-20", "01-07":"창21-24",
+"01-08":"창25-28", "01-09":"창29-30", "01-10":"창31-32", "01-11":"창33-36", "01-12":"창37-40", "01-13":"창41-44", "01-14":"창45-48",
+"01-15":"창49-50, 욥1-2", "01-16":"욥3-4", "01-17":"욥5-6", "01-18":"욥7-10", "01-19":"욥11-14", "01-20":"욥15-18", "01-21":"욥19-22",
+"01-22":"욥23-26", "01-23":"욥27-28", "01-24":"욥29-30", "01-25":"욥31-34", "01-26":"욥35-38", "01-27":"욥39-42", "01-28":"출1-4",
+"01-29":"출5-8", "01-30":"출9-10", "01-31":"출11-12", "02-01":"출13-16", "02-02":"출17-20", "02-03":"출21-24", "02-04":"출25-28",
+"02-05":"출29-32", "02-06":"출33-34", "02-07":"출35-36", "02-08":"출37-40", "02-09":"레1-4", "02-10":"레5-8", "02-11":"레9-12",
+"02-12":"레13-16", "02-13":"레17-18", "02-14":"레19-20", "02-15":"레21-24", "02-16":"레25-27", "02-17":"민1-4", "02-18":"민5-8",
+"02-19":"민9-12", "02-20":"민13-15", "02-21":"민16-17", "02-22":"민18-21", "02-23":"민22-25", "02-24":"민26-29", "02-25":"민30-33",
+"02-26":"민34-36", "02-27":"신1-3", "02-28":"신4-5", "03-01":"신6-9", "03-02":"신10-13", "03-03":"신14-17", "03-04":"신18-21",
+"03-05":"신22-25", "03-06":"신26-27", "03-07":"신28-30", "03-08":"신31-34", "03-09":"수1-3", "03-10":"수4-7", "03-11":"수8-11",
+"03-12":"수12-15", "03-13":"수16-17", "03-14":"수18-20", "03-15":"수21-24", "03-16":"삿1-3", "03-17":"삿4-7", "03-18":"삿8-11",
+"03-19":"삿12-15", "03-20":"삿16-17", "03-21":"삿18-19", "03-22":"삿20-21", "03-23":"룻1-4", "03-24":"삼상1-5", "03-25":"삼상6-10",
+"03-26":"삼상11-14", "03-27":"삼상15-16", "03-28":"삼상17-18", "03-29":"삼상19-22", "03-30":"삼상23-26", "03-31":"삼상27-30", "04-01":"삼상31, 삼하1-2",
+"04-02":"삼하3-4, 대상1-2", "04-03":"대상3-4", "04-04":"대상5-6", "04-05":"대상7-10", "04-06":"삼하5-7", "04-07":"대상11-13", "04-08":"대상14-17",
+"04-09":"삼하8-10", "04-10":"대상18-19", "04-11":"삼하11-12", "04-12":"대상20, 시1-2", "04-13":"시3-6", "04-14":"시7-9", "04-15":"시10-12",
+"04-16":"시13-16", "04-17":"시17-18", "04-18":"시19-20", "04-19":"시21-24", "04-20":"시25-28", "04-21":"시29-31", "04-22":"시32-35",
+"04-23":"시36-39", "04-24":"시40-41", "04-25":"삼하13-14", "04-26":"삼하15-18", "04-27":"삼하19-21", "04-28":"삼하22-24", "04-29":"대상21-24",
+"04-30":"대상25-27", "05-01":"대상28-29", "05-02":"시51-52", "05-03":"시53-56", "05-04":"시57-60", "05-05":"시61-64", "05-06":"시65-68",
+"05-07":"시69-72", "05-08":"시108-110", "05-09":"시138-139", "05-10":"시140-142", "05-11":"시143-145", "05-12":"왕상1-4", "05-13":"대하1, 아1-2",
+"05-14":"아3-6", "05-15":"아7-8", "05-16":"잠1-2", "05-17":"잠3-6", "05-18":"잠7-10", "05-19":"잠11-13", "05-20":"잠14-17",
+"05-21":"잠18-21", "05-22":"잠22-23", "05-23":"잠24-25", "05-24":"잠26-28", "05-25":"잠29-31", "05-26":"왕상5-9", "05-27":"대하2-4",
+"05-28":"대하5-7", "05-29":"시42-44", "05-30":"시45-46", "05-31":"시47-50", "06-01":"시73-76", "06-02":"시77-80", "06-03":"시81-84",
+"06-04":"시85-89", "06-05":"왕상10-11", "06-06":"대하8-9", "06-07":"전1-4", "06-08":"전5-8", "06-09":"전9-12", "06-10":"왕상12-14",
+"06-11":"대하10-12", "06-12":"왕상15-16", "06-13":"대하13-14", "06-14":"대하15-16, 왕상17-18", "06-15":"왕상19-22", "06-16":"대하17-20", "06-17":"왕하1-4",
+"06-18":"왕하5-8", "06-19":"대하21, 옵1", "06-20":"왕하9-10", "06-21":"왕하11-13", "06-22":"대하22-24", "06-23":"욜1-3", "06-24":"왕하14, 대하25-26",
+"06-25":"욘1-4", "06-26":"암1-2", "06-27":"암3-5", "06-28":"암6-9", "06-29":"호1-3", "06-30":"호4-6", "07-01":"호7-9",
+"07-02":"호10-12", "07-03":"호13-14", "07-04":"사1-2", "07-05":"사3-6", "07-06":"왕하15-16, 대하27-28", "07-07":"사7-9", "07-08":"사10-12",
+"07-09":"미1-4", "07-10":"미5-6", "07-11":"미7, 왕하17", "07-12":"사13-16", "07-13":"사17-20", "07-14":"사21-24", "07-15":"사25-28",
+"07-16":"사29-31", "07-17":"사32-33", "07-18":"사34-35", "07-19":"왕하18-20", "07-20":"대하29-32", "07-21":"사36-39", "07-22":"사40-43",
+"07-23":"사44-47", "07-24":"사48-49", "07-25":"사50-51", "07-26":"사52-55", "07-27":"사56-59", "07-28":"사60-63", "07-29":"사64-66, 왕하21",
+"07-30":"대하33, 나1-3", "07-31":"왕하22-23", "08-01":"대하34-35", "08-02":"습1-3", "08-03":"렘1-4", "08-04":"렘5-8", "08-05":"렘9-12",
+"08-06":"렘13-16", "08-07":"렘17-18", "08-08":"렘19-20", "08-09":"합1-3", "08-10":"렘21-24", "08-11":"렘25-28", "08-12":"렘29-32",
+"08-13":"렘33-36", "08-14":"렘37-38", "08-15":"렘39-40", "08-16":"렘41-44", "08-17":"렘45-48", "08-18":"렘49-52", "08-19":"왕하24-25, 대하36",
+"08-20":"애1-3", "08-21":"애4-5", "08-22":"겔1-2", "08-23":"겔3-5", "08-24":"겔6-8", "08-25":"겔9-12", "08-26":"겔13-16",
+"08-27":"겔17-20", "08-28":"겔21-22", "08-29":"겔23-24", "08-30":"겔25-28", "08-31":"겔29-32", "09-01":"겔33-36", "09-02":"겔37-40",
+"09-03":"겔41-44", "09-04":"겔45-46", "09-05":"겔47-48", "09-06":"단1-4", "09-07":"단5-8", "09-08":"단9-12", "09-09":"시90-92",
+"09-10":"시93-95", "09-11":"시96-97", "09-12":"시98-99", "09-13":"시100-103", "09-14":"시104-107", "09-15":"시111-113", "09-16":"시114-117",
+"09-17":"시118-121", "09-18":"시122-123", "09-19":"시124-125", "09-20":"시126-129", "09-21":"시130-133", "09-22":"시134-137", "09-23":"스1-3",
+"09-24":"스4-6", "09-25":"학1-2", "09-26":"슥1-2", "09-27":"슥3-6", "09-28":"슥7-10", "09-29":"슥11-14", "09-30":"더1-3",
+"10-01":"더4-6", "10-02":"더7-8", "10-03":"더9-10", "10-04":"스7-10", "10-05":"느1-3", "10-06":"느4-6", "10-07":"느7-9",
+"10-08":"느10-13", "10-09":"시146-147", "10-10":"시148-150", "10-11":"말1-4", "10-12":"눅1-2, 마1-2", "10-13":"요1, 마3-4", "10-14":"막1, 눅3-4",
+"10-15":"요2-4", "10-16":"막2-3", "10-17":"눅5-6", "10-18":"마5-8", "10-19":"마9-10, 요5", "10-20":"마11-13", "10-21":"막4, 눅7-8",
+"10-22":"막5-6, 마14, 요6", "10-23":"마15-17", "10-24":"막7-8", "10-25":"막9, 눅9, 마18", "10-26":"요7-10", "10-27":"눅10-13", "10-28":"눅14-16",
+"10-29":"눅17-18, 요11", "10-30":"마19-20", "10-31":"막10, 눅19", "11-01":"요12, 마21-23", "11-02":"막11-12, 눅20", "11-03":"마24-25, 막13, 눅21", "11-04":"마26, 막14, 눅22",
+"11-05":"요13-16", "11-06":"요17, 마27", "11-07":"막15, 눅23", "11-08":"요18-19, 마28, 막16", "11-09":"눅24, 요20-21", "11-10":"행1-4", "11-11":"행5-8",
+"11-12":"행9-12", "11-13":"행13-14", "11-14":"약1-2", "11-15":"약3-5, 행15", "11-16":"갈1-4", "11-17":"갈5-6, 행16-17", "11-18":"살전1-5",
+"11-19":"살후1-3, 행18", "11-20":"고전1-2", "11-21":"고전3-4", "11-22":"고전5-8", "11-23":"고전9-12", "11-24":"고전13-16", "11-25":"행19, 고후1-2",
+"11-26":"고후3-6", "11-27":"고후7-8", "11-28":"고후9-10", "11-29":"고후11-13", "11-30":"롬1-4", "12-01":"롬5-8", "12-02":"롬9-12",
+"12-03":"롬13-16", "12-04":"행20-21", "12-05":"행22-24", "12-06":"행25-28", "12-07":"엡1-3", "12-08":"엡4-6", "12-09":"빌1-4",
+"12-10":"골1-3", "12-11":"골4, 몬1", "12-12":"딤전1-2", "12-13":"딤전3-6", "12-14":"딛1-3", "12-15":"벧전1-5", "12-16":"히1-3",
+"12-17":"히4-6", "12-18":"히7-8", "12-19":"히9-10", "12-20":"히11-13", "12-21":"딤후1-4", "12-22":"벧후1-3", "12-23":"유1, 요일1-2",
+"12-24":"요일3-5", "12-25":"요이1, 요삼1", "12-26":"계1-2", "12-27":"계3-6", "12-28":"계7-10", "12-29":"계11-14", "12-30":"계15-18",
+"12-31":"계19-22"
+};
+const SUBTITLE={1:"창조와 족장들의 시대 창세기 1장 ~ 출애굽기 6장"};
+const B=[["창", "창세기", 50, "GEN"], ["출", "출애굽기", 40, "EXO"], ["레", "레위기", 27, "LEV"], ["민", "민수기", 36, "NUM"], ["신", "신명기", 34, "DEU"], ["수", "여호수아기", 24, "JOS"], ["삿", "사사기", 21, "JDG"], ["룻", "룻기", 4, "RUT"], ["삼상", "사무엘기상", 31, "1SA"], ["삼하", "사무엘기하", 24, "2SA"], ["왕상", "열왕기상", 22, "1KI"], ["왕하", "열왕기하", 25, "2KI"], ["대상", "역대지상", 29, "1CH"], ["대하", "역대지하", 36, "2CH"], ["스", "에스라기", 10, "EZR"], ["느", "느헤미야기", 13, "NEH"], ["더", "에스더기", 10, "EST"], ["욥", "욥기", 42, "JOB"], ["시", "시편", 150, "PSA"], ["잠", "잠언", 31, "PRO"], ["전", "전도서", 12, "ECC"], ["아", "아가", 8, "SNG"], ["사", "이사야서", 66, "ISA"], ["렘", "예레미야서", 52, "JER"], ["애", "예레미야애가", 5, "LAM"], ["겔", "에스겔서", 48, "EZK"], ["단", "다니엘서", 12, "DAN"], ["호", "호세아서", 14, "HOS"], ["욜", "요엘서", 3, "JOL"], ["암", "아모스서", 9, "AMO"], ["옵", "오바댜서", 1, "OBA"], ["욘", "요나서", 4, "JON"], ["미", "미가서", 7, "MIC"], ["나", "나훔서", 3, "NAM"], ["합", "하박국서", 3, "HAB"], ["습", "스바냐서", 3, "ZEP"], ["학", "학개서", 2, "HAG"], ["슥", "스가랴서", 14, "ZEC"], ["말", "말라기서", 4, "MAL"], ["마", "마태복음", 28, "MAT"], ["막", "마가복음", 16, "MRK"], ["눅", "누가복음", 24, "LUK"], ["요", "요한복음", 21, "JHN"], ["행", "사도행전", 28, "ACT"], ["롬", "로마서", 16, "ROM"], ["고전", "고린도전서", 16, "1CO"], ["고후", "고린도후서", 13, "2CO"], ["갈", "갈라디아서", 6, "GAL"], ["엡", "에베소서", 6, "EPH"], ["빌", "빌립보서", 4, "PHP"], ["골", "골로새서", 4, "COL"], ["살전", "데살로니가전서", 5, "1TH"], ["살후", "데살로니가후서", 3, "2TH"], ["딤전", "디모데전서", 6, "1TI"], ["딤후", "디모데후서", 4, "2TI"], ["딛", "디도서", 3, "TIT"], ["몬", "빌레몬서", 1, "PHM"], ["히", "히브리서", 13, "HEB"], ["약", "야고보서", 5, "JAS"], ["벧전", "베드로전서", 5, "1PE"], ["벧후", "베드로후서", 3, "2PE"], ["요일", "요한1서", 5, "1JN"], ["요이", "요한2서", 1, "2JN"], ["요삼", "요한3서", 1, "3JN"], ["유", "유다서", 1, "JUD"], ["계", "요한계시록", 22, "REV"]];
+const YEAR=2027,W="일월화수목금토",KEY="tongdok365-2027",$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fresh=()=>({done:{},notes:{},thanks:{},opened:{},name:"",group:"",size:""});
+function clean(o){const r=fresh();if(!o||typeof o!="object")return r;for(const k of["done","opened"])for(const x in o[k]||{})if(/^[\w-]{1,12}$/.test(x)&&o[k][x])r[k][x]=1;
+ for(const k of["notes","thanks"])for(const x in o[k]||{})if(/^[\d-]{1,5}$/.test(x)&&typeof o[k][x]=="string")r[k][x]=o[k][x];
+ r.name=String(o.name||"").slice(0,30);r.group=String(o.group||"").slice(0,40);r.size=["big","huge"].includes(o.size)?o.size:"";return r}
+let S=fresh(),warned=false;try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;say("이 화면에서는 기록이 저장되지 않습니다. Safari에서 열어 주세요.")}}}
+let mt;function say(t){$("#msg").textContent=t;clearTimeout(mt);mt=setTimeout(()=>$("#msg").textContent="",3500)}
+const DAYS=Object.keys(PLAN).sort();
+function today(){const d=new Date();if(d.getFullYear()<YEAR)return DAYS[0];if(d.getFullYear()>YEAR)return DAYS[364];return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const wd=k=>new Date(YEAR,+k.slice(0,2)-1,+k.slice(3)).getDay(),md=k=>+k.slice(0,2)+"월 "+ +k.slice(3)+"일";
+function chapters(t){const out=[];for(const part of t.split(",")){const m=part.trim().match(/^(\D+)(\d+)(?:-(\D*)(\d+))?$/);if(!m)continue;let i=B.findIndex(b=>b[0]==m[1]),c=+m[2];const j=m[3]?B.findIndex(b=>b[0]==m[3]):i,e=+(m[4]||c);
+ while(i>=0&&j>=0&&(i<j||i==j&&c<=e)){out.push([i,c]);if(++c>B[i][2]){i++;c=1}}}return out}
+const unit=i=>B[i][0]=="시"?"편":"장";
+let tab="day",day=today(),last=day,mon=+day.slice(0,2),hide=false;
+const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches,kakao=/KAKAOTALK/i.test(navigator.userAgent),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),web=/^https?:$/.test(location.protocol);
+function tip(){if(standalone||hide||!web)return"";if(kakao)return`<div class="tip">카카오톡 안에서는 설치할 수 없습니다. Safari에서 열어 주세요.<br><a href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}">Safari로 열기</a></div>`;
+ return ios?`<div class="tip"><b>아이폰에 설치하기</b><br>Safari의 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요. 기록은 설치한 뒤부터 남기세요.<br><button data-a="hide">닫기</button></div>`:""}
+/* 성경 갈래별 풍경: 하늘 3색, 땅 3색, 해, 강조색 */
+const G=[["창세기",0,["#0E1A4A","#4A3F9A","#F29A8A"],["#3B4AA0","#22327D","#121F57"],"#FFE3A8","#2C3180"],
+["광야의 책",1,["#6E2735","#B04A3A","#F7B267"],["#D9793F","#B4552F","#7F3527"],"#FFF0C9","#8C3A2C"],
+["역사서",5,["#153F42","#2A7063","#E9D58A"],["#6FA07A","#3F7B5F","#1F5145"],"#FFF4C2","#1F5C50"],
+["시와 지혜",17,["#252A66","#4B55A3","#B9C7F0"],["#6F8FC0","#3F6A8F","#244A66"],"#FFFFFF","#333C88"],
+["예언서",22,["#33204F","#7A3B6E","#EE8E6E"],["#8E4B74","#5F3260","#3A2048"],"#FFD08A","#6A3264"],
+["복음서",39,["#0B425F","#17697F","#FFD7A0"],["#2F93A3","#1C7489","#0D5470"],"#FFF3D0","#0F5C7A"],
+["행전과 편지",43,["#22366F","#3A62A8","#FBC9A5"],["#7F95C9","#4C69A8","#2B4379"],"#FFEBC2","#2B4A8E"],
+["요한계시록",65,["#6B3F0C","#945A12","#FFE39A"],["#D79A33","#A86E1E","#6E4512"],"#FFFBE6","#7F5012"]];
+const gof=i=>{let r=0;G.forEach((g,k)=>{if(i>=g[1])r=k});return r};let uid=0;
+function scene(k,pos,small){const g=G[k],[a,b,c]=g[2],[f,m,n]=g[3],id="q"+uid++,x=215+pos*115,y=232-Math.sin(pos*Math.PI)*22;
+ const P=(d,c,o)=>`<path d="${d}" fill="${c}" ${o?`opacity="${o}"`:""}/>`,hills=P("M0 262Q70 222 150 250T300 236T390 250V400H0Z",f)+P("M0 292Q90 250 190 284T390 268V400H0Z",m);
+ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 0h4v-16h-4z" fill="${n}"/><ellipse cy="-25" rx="11" ry="16" fill="${n}"/></g>`;
+ const star=[[40,60],[95,120],[150,48],[215,96],[262,40],[318,110],[352,62],[190,160],[60,170],[335,176]].map(([p,q],i)=>`<circle cx="${p}" cy="${q}" r="${i%3?1.3:2.1}" fill="#fff" opacity=".75"/>`).join("");
+ const waves=P("M0 258H390V400H0Z",f)+P("M0 286Q48 274 97 286T195 286T292 286T390 286V400H0Z",m)+`<g fill="${g[4]}" opacity=".55">${[264,273,283,294].map((q,i)=>`<rect x="${x-34+i*6}" y="${q}" width="${68-i*12}" height="3" rx="1.5"/>`).join("")}</g>`;
+ const art=[()=>star+waves+P("M0 318Q60 304 130 318T260 318T390 312V400H0Z",n),
+ ()=>P("M0 258Q100 214 200 252T390 236V400H0Z",f)+P("M0 300Q130 236 250 288T390 276V400H0Z",m)+[[262,280,1],[296,284,.75],[232,284,.65]].map(([p,q,s])=>`<g transform="translate(${p} ${q}) scale(${s})"><path d="M-20 0L0-25L20 0Z" fill="#FFE9CC"/><path d="M-5 0L0-16L5 0Z" fill="${n}"/></g>`).join("")+P("M0 306Q90 288 190 310T390 300V400H0Z",n),
+ ()=>hills+`<g fill="${n}"><path d="M206 278V244h10v6h8v-6h10v6h34v-26h7v6h7v-6h7v26h30v-6h10v6h8v-6h10v38Z"/></g><path d="M268 278v-12a7 7 0 0114 0v12Z" fill="${g[4]}"/>`+P("M0 300Q110 272 220 286T390 278V400H0Z",n)+tree(50,290,1.1)+tree(82,287,.8),
+ ()=>star+hills+P("M210 268Q160 284 214 300T180 400H270Q210 330 250 304T226 268Z","#DCE9FF",.8)+tree(66,284,1.2)+tree(100,284,.85)+tree(322,284,1)+P("M0 312Q80 290 176 322V400H0Z",n)+P("M390 300Q310 296 262 330V400H390Z",n),
+ ()=>P("M0 268L70 200L120 244L190 176L262 246L312 206L390 262V400H0Z",f)+P("M0 300L90 244L170 290L260 236L390 296V400H0Z",m)+P("M0 318Q100 288 210 308T390 298V400H0Z",n)+`<path d="M312 304V262h-4v-8h24v8h-4v42Z" fill="${n}"/><circle cx="320" cy="268" r="3.5" fill="${g[4]}"/>`,
+ ()=>P("M0 260L60 236L130 256L210 232L300 254L390 238V270H0Z",m,.55)+waves+`<g transform="translate(262 292)"><path d="M0-52V-8H-30Q-22-40 0-52Z" fill="#fff"/><path d="M4-46V-8H24Q20-32 4-46Z" fill="#FFE3BD"/><path d="M-38-4H36Q28 14 14 14H-18Q-32 12-38-4Z" fill="#5B2E2A"/></g>`+P("M0 308Q48 298 97 308T195 308T292 308T390 308V400H0Z",n),
+ ()=>hills+P("M0 300Q110 276 220 296T390 284V400H0Z",n)+P("M150 400Q260 340 190 312T244 268L250 268Q214 300 236 314T240 400Z","#FFE6CF",.9)+tree(306,290,1.1)+tree(336,292,.8)+tree(64,298,1),
+ ()=>hills+`<g fill="#FFF3CC"><path d="M130 284V236h20v-18l12-16 12 16v18h10v-44l16-22 16 22v44h10v-28l12-16 12 16v28h20v48Z"/></g><g fill="${m}">${[162,200,238].map(q=>`<path d="M${q-5} 284v-16a5 5 0 0110 0v16Z"/>`).join("")}</g>`+P("M0 296Q100 276 200 286T390 282V400H0Z",n)+P("M192 284H208Q190 310 226 330T210 400H150Q190 340 176 316T192 284Z","#BFE6EA",.9)][k]();
+ return`<svg class="sc" viewBox="0 0 390 ${small?400:360}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".46" stop-color="${b}"/><stop offset=".74" stop-color="${c}"/></linearGradient></defs><rect width="390" height="400" fill="url(#${id})"/><g class="rays" stroke="${g[4]}" stroke-width="4" stroke-linecap="round">${[...Array(16)].map((_,i)=>`<path d="M${x} ${y-44}v-${i%2?10:18}" transform="rotate(${i*22.5} ${x} ${y})"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="52" fill="${g[4]}" opacity=".22"/><circle class="sun" cx="${x}" cy="${y}" r="32" fill="${g[4]}"/>${art}</svg>`}
+const IC=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`,CK=IC('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3);
+const gday=d=>gof(chapters(PLAN[d])[0][0]),full=([b,c])=>`${B[b][1]} ${c}${unit(b)}`;
+function segs(d){const s=[];chapters(PLAN[d]).forEach(([b,c])=>{const l=s[s.length-1];l&&l[0]==b&&l[2]==c-1?l[2]=c:s.push([b,c,c])});return s}
+function title(d){const s=segs(d),f=x=>x[1]+(x[2]>x[1]?"–"+x[2]:"")+unit(x[0]);return s.length==1?`<small>${B[s[0][0]][1]}</small><small>${f(s[0])}</small>`:s.map(x=>`<small class="m">${B[x[0]][1]} ${f(x)}</small>`).join("")}
+/* 앱 안에서 읽기: config.js에 App Key가 있을 때만 켜집니다 */
+const APPKEY=String(window.YVP_APP_KEY||"").trim(),VER={142:"새번역",111:"NIV"},mem={};let R=null,rq=0;
+async function api(p){if(mem[p])return mem[p];const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);try{const q=await fetch("https://api.youversion.com/v1/bibles/"+p,{headers:{"X-YVP-App-Key":APPKEY,Accept:"application/json"},signal:c.signal});if(!q.ok)throw Object.assign(Error(),{status:q.status});return mem[p]=await q.json()}finally{clearTimeout(tm)}}
+function tidy(h){const src=new DOMParser().parseFromString(h,"text/html").body,ok=/^(DIV|P|SPAN|SUP|B|I|EM|STRONG|BR|TABLE|TBODY|TR|TD|TH|H[1-6])$/;
+ const go=(a,b)=>a.childNodes.forEach(n=>{if(n.nodeType==3)b.append(n.data);else if(n.nodeType==1&&!/(^|\s)(yv-n|f|x)(\s|$)/.test(n.className)&&!/^(SCRIPT|STYLE|TEMPLATE|IFRAME|SVG)$/i.test(n.tagName)){if(ok.test(n.tagName)){const e=document.createElement(n.tagName);if(n.className)e.className=n.className;go(n,e);b.append(e)}else go(n,b)}});
+ const o=document.createElement("div");o.className="sc2";go(src,o);return o}
+function openR(k,v){const fresh=!R;R={k,v};const d=$("#rd");if(fresh){document.documentElement.classList.add("lock");d.showModal();history.pushState({r:1},"")}drawR()}
+function shut(){if(!R)return;R=null;rq++;$("#rd").close();draw()}
+async function drawR(){const{k,v}=R,cs=chapters(PLAN[day]),[b,c]=cs[k],u=B[b][3]+"."+c,me=++rq,d=$("#rd"),nx=cs[k+1];S.opened[B[b][3]+"-"+c]=1;save();
+ d.innerHTML=`<div class="rh"><div class="top"><button class="arr" data-r="x" aria-label="닫기">${IC('<path d="M6 6l12 12M18 6L6 18"/>')}</button><h1 id="rt">${full([b,c])}</h1><span class="arr"></span></div><div class="seg">${Object.keys(VER).map(x=>`<button data-rv="${x}" aria-pressed="${x==v}">${VER[x]}</button>`).join("")}</div></div><div class="tx" lang="${v==111?"en":"ko"}"><p class="soft">본문을 불러오는 중입니다.</p></div>`;d.scrollTop=0;
+ const x=$("#rd .tx"),foot=`<div lang="ko" style="margin-top:28px">${nx?`<button class="go" data-rk="${k+1}">다음: ${full(nx)}</button>`:`<button class="go" data-r="done">${CK}${S.done[day]?"닫기":"다 읽었어요"}</button>`}</div>`;
+ try{const[p,i]=await Promise.all([api(v+"/passages/"+u+"?format=html&include_notes=false"),api(v)]);if(me!=rq)return;const cp=(i.copyright||"").trim()||(i.promotional_content||"").trim();if(!cp||!p.content)throw Error();
+  const e=document.createElement("p");e.className="cp";e.textContent=(i.localized_title||VER[v])+"\n"+cp;x.replaceChildren(tidy(p.content),e);x.insertAdjacentHTML("beforeend",foot)}
+ catch(e){if(me!=rq)return;const net=!e.status,lim=e.status==429;x.innerHTML=`<div class="er" lang="ko"><p>${!navigator.onLine?"인터넷에 연결되어 있지 않습니다. 연결한 뒤 다시 시도하세요.":lim?"요청이 많아 잠시 막혔습니다. 조금 뒤에 다시 시도하세요.":net?"본문을 불러오지 못했습니다.":VER[v]+" 본문은 지금 앱 안에서 열 수 없습니다."}</p><button class="btn" data-r="re" style="justify-content:center">다시 시도</button><a class="btn" href="https://www.bible.com/bible/${v}/${u}" target="_blank" rel="noopener">YouVersion에서 읽기</a>${foot}</div>`}}
+addEventListener("popstate",shut);
+document.addEventListener("cancel",e=>{if(e.target.id=="rd"){e.preventDefault();history.back()}},true);
+const V={
+day(){const i=DAYS.indexOf(day),on=S.done[day],t=today(),w0=Math.max(0,Math.min(358,i-wd(day))),k=gday(day);tone(k);
+ return`<header class="hero ${on?"lit":""}">${scene(k,(+day.slice(3)-1)/30)}<div class="top"><button class="arr" data-go="${DAYS[i-1]||""}" ${i?"":"disabled"} aria-label="전날">${IC('<path d="M15 5l-7 7 7 7"/>')}</button><p>${md(day)} ${W[wd(day)]}요일</p><button class="arr" data-go="${DAYS[i+1]||""}" ${i<364?"":"disabled"} aria-label="다음 날">${IC('<path d="M9 5l7 7-7 7"/>')}</button></div><h1>${title(day)}</h1>${day!=t?`<button class="now" data-go="${t}">오늘로 가기</button>`:`<p style="margin-top:8px">연대기순 365일 중 ${i+1}일째</p>`}</header>
+ <div class="body"><div class="week">${DAYS.slice(w0,w0+7).map(d=>`<button data-go="${d}" class="${S.done[d]?"d":""} ${d==t?"t":""}" ${d==day?'aria-current="date"':""} aria-label="${md(d)}${S.done[d]?" 확인함":""}"><span>${d==t?"오늘":W[wd(d)]}</span><b>${+d.slice(3)}</b></button>`).join("")}</div>${tip()}<details><summary>${IC('<path d="M12 20V10M12 14c-5 0-7-3-7-7 4 0 7 2 7 7zM12 11c0-4 2.500-6.500 7-6.500 0 4-2.500 6.500-7 6.500z"/>')}<span>성경을 읽을 때<small>Restart, 말씀과 성령의 인도하심을 따라 <span style="white-space:nowrap">(요 14:26)</span></small></span>${IC('<path d="M6 9l6 6 6-6"/>')}</summary><div><ol><li>성경을 읽기 전에 성령의 도우심을 구합니다.</li><li>말씀이 생명의 양식이 되기 위해 매일 읽습니다.</li><li>성령께서 감동을 주시는 말씀은 밑줄을 그어서 암송하며 삶에 적용합니다.</li></ol><div class="val"><span>${IC('<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>')}말씀 중심</span><span>${IC('<path d="M5 19C5 9 11 5 20 4c0 10-4 15-12 14M5 21c1-5 4-8 9-11"/>')}삶의 변화</span><span>${IC('<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9.500" r="2.300"/><path d="M2.500 19c0-4 2.500-6 5.500-6s5.500 2 5.500 6M15.500 14.500c3.500-.5 6 1.500 6 4.500"/>')}교회의 기쁨</span></div></div></details>
+ ${chapters(PLAN[day]).map(([b,c],ix)=>{const id=B[b][3]+"-"+c,u=v=>`https://www.bible.com/bible/${v}/${B[b][3]}.${c}`,n=full([b,c]);return`<div class="ch"><span class="n">${c}</span><span class="nm">${B[b][1]}<i>${S.opened[id]?"펼쳐 봄":""}</i></span><a href="${u(142)}" target="_blank" rel="noopener" data-o="${id}" data-i="${ix}" data-v="142" aria-label="${n} 새번역">새번역</a><a href="${u(111)}" target="_blank" rel="noopener" data-o="${id}" data-i="${ix}" data-v="111" aria-label="${n} NIV">NIV</a></div>`}).join("")}
+ <button class="go ${on?"on":""}" data-a="done" aria-pressed="${!!on}">${CK}${on?"확인했습니다":"다 읽었어요"}</button>
+ <label for="note">은혜받은 구절 및 묵상 기록</label><textarea id="note" data-k="notes" data-i="${day}" placeholder="마음에 남은 구절과 생각을 적어 보세요.">${esc(S.notes[day]||"")}</textarea></div>`},
+table(){const of=m=>DAYS.filter(d=>+d.slice(0,2)==m),ds=of(mon),a=chapters(PLAN[ds[0]])[0],z=chapters(PLAN[ds[ds.length-1]]).pop(),t=today(),k=gday(ds[0]);tone(k);
+ return`<header class="hero s">${scene(k,.75)}<h1 style="margin-top:12px">${mon}월</h1><p style="margin-top:6px">${SUBTITLE[mon]||full(a)+" ~ "+full(z)}</p></header><div class="body"><div class="months">${[...Array(12)].map((_,i)=>{const q=of(i+1);return`<button data-m="${i+1}" ${i+1==mon?'aria-current="true"':""}>${scene(gday(q[0]),.65,1)}${i+1}월<u><i style="width:${q.filter(d=>S.done[d]).length/q.length*100}%"></i></u></button>`}).join("")}</div>
+ <table><colgroup><col style="width:14%"><col style="width:27%"><col style="width:15%"><col></colgroup><thead><tr><th style="text-align:center">날짜</th><th>성경</th><th>확인</th><th>은혜받은 구절 및 묵상 기록</th></tr></thead><tbody>${ds.map(d=>`<tr class="${wd(d)?"":"su"} ${d==t?"cur":""}"><td><b>${+d.slice(3)}</b>${W[wd(d)]}</td><td><button class="rg" data-go="${d}">${PLAN[d]}</button></td><td><button data-c="${d}" aria-pressed="${!!S.done[d]}" aria-label="${md(d)} 확인"><span class="ck ${S.done[d]?"on":""}">${CK}</span></button></td><td><button class="nt" data-go="${d}" aria-label="${md(d)} 기록"><i>${esc(S.notes[d]||"")}</i></button></td></tr>`).join("")}</tbody></table>${mon>3?`<p class="soft">4월부터는 임시로 정한 연대기순 일정입니다. 소책자가 나오면 바뀔 수 있습니다.</p>`:""}
+ <div class="thx"><label for="th">${mon}월 성경읽기를 마치며,<br>하나님이 주신 은혜와 감사의 제목들을 적어 보세요.</label><textarea id="th" data-k="thanks" data-i="${mon}" style="min-height:240px">${esc(S.thanks[mon]||"")}</textarea></div></div>`},
+prog(){const t=today(),n=DAYS.filter(d=>S.done[d]),rd={};n.forEach(d=>chapters(PLAN[d]).forEach(([b])=>rd[b]=(rd[b]||0)+1));const c=Object.values(rd).reduce((a,b)=>a+b,0),late=DAYS.filter(d=>d<t&&!S.done[d]),p=c/1189,k=gday(t),L=2*Math.PI*54;tone(k);
+ const shelf=(a,z)=>`<div class="shelf" role="img" aria-label="${a?"신약":"구약"} 책별 진도">${B.slice(a,z).map((b,i)=>{i+=a;return`<span style="height:${22+Math.sqrt(b[2]/150)*70}px"><i style="height:${(rd[i]||0)/b[2]*100}%;background:${G[gof(i)][3][1]}"></i></span>`}).join("")}</div>`;
+ return`<header class="hero">${scene(k,.8)}<h1 style="font-size:1.6rem;margin:8px 0 14px">${S.name?esc(S.name)+"님의 통독":"나의 통독"}</h1>${S.group?`<p style="margin:-8px 0 14px">${esc(S.group)}</p>`:""}<div class="ring"><svg viewBox="0 0 132 132" role="img" aria-label="${(p*100).toFixed(1)}퍼센트"><circle cx="66" cy="66" r="54" fill="#0004" stroke="#ffffff45" stroke-width="12"/><circle cx="66" cy="66" r="54" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="${c?"round":"butt"}" stroke-dasharray="${p*L} ${L}" transform="rotate(-90 66 66)"/><text x="66" y="75" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">${(p*100).toFixed(1)}%</text></svg><p><b>${c.toLocaleString()}장</b>1,189장 중<br><b style="margin-top:8px">${n.length}일</b>365일 중</p></div></header>
+ <div class="body"><h2 style="margin-top:6px">한 해</h2><div class="panel g" style="padding:16px 12px">${[...Array(12)].map((_,i)=>`<span>${i+1}월</span><div>${DAYS.filter(d=>+d.slice(0,2)==i+1).map(d=>`<button data-go="${d}" class="${d==t?"t":""}" ${S.done[d]?`style="background:${G[gday(d)][3][1]}"`:""} aria-label="${md(d)}${S.done[d]?" 확인함":""}"></button>`).join("")}</div>`).join("")}</div>
+ <h2>성경 66권</h2><div class="panel"><p class="soft">구약</p>${shelf(0,39)}<p class="soft">신약</p>${shelf(39,66)}<div class="lg">${G.map((g,k)=>{const z=G[k+1]?G[k+1][1]:66;let r=0,a=0;for(let i=g[1];i<z;i++){r+=rd[i]||0;a+=B[i][2]}return`<div><i style="background:${g[3][1]}"></i>${g[0]}<b>${Math.round(r/a*100)}%</b></div>`}).join("")}</div></div>
+ <h2>${late.length?`밀린 날 ${late.length}일`:"밀린 날"}</h2>${late.length?late.slice(0,10).map(d=>`<button class="late" data-go="${d}"><span>${md(d)} ${W[wd(d)]}요일</span><b>${PLAN[d]}</b></button>`).join("")+(late.length>10?`<p class="soft">오래된 날부터 10일을 보여 줍니다.</p>`:""):`<p>밀린 날이 없습니다.</p>`}</div>`},
+set(){const k=gday(today());tone(k);return`<header class="hero s">${scene(k,.8)}<h1 style="margin-top:12px">설정</h1></header><div class="body"><label for="nm">이름</label><input id="nm" value="${esc(S.name)}" maxlength="30" autocomplete="off"><label for="gr" style="margin-top:22px">평원/목장 또는 소그룹</label><input id="gr" value="${esc(S.group)}" maxlength="40" autocomplete="off">
+ <h2>글자 크기</h2><div class="seg">${[["","보통"],["big","크게"],["huge","아주 크게"]].map(([v,l])=>`<button data-s="${v}" aria-pressed="${S.size==v}">${l}</button>`).join("")}</div>
+ <h2>기록 백업</h2><p>기록은 이 휴대폰에만 저장됩니다. 앱을 지우면 기록도 지워지니 가끔 백업하세요.</p><button class="btn" data-a="exp">백업 파일 저장</button><button class="btn" data-a="pick">백업 파일 불러오기</button><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn" data-a="txt">묵상 기록 내보내기</button>
+ <h2>아이폰에 설치하기</h2><ol><li>받은 주소를 Safari에서 엽니다.</li><li>공유 버튼을 누릅니다.</li><li>‘홈 화면에 추가’를 누릅니다.</li></ol>
+ <h2>안내</h2><p>${APPKEY?"성경 본문은 YouVersion Platform에서 불러옵니다.":"성경 본문은 YouVersion 성경(bible.com)의 새번역과 NIV로 연결됩니다."} 본문을 읽을 때는 인터넷이 필요하고, 통독표와 묵상 기록은 인터넷 없이도 쓸 수 있습니다.</p><p class="soft">개인이 만든 비공식 앱이며 대한성서공회, Biblica, YouVersion과 관련이 없습니다. 입력한 기록은 앱 밖으로 전송되지 않습니다.</p></div>`}};
+function tone(k){document.documentElement.style.setProperty("--deep",G[k][5])}
+const TAB=[["day","오늘",'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>'],["table","통독표",'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6M16 2.8V6M8 14.5h3M8 17h6"/>'],["prog","진도",'<path d="M5 20v-6M12 20V4M19 20v-9"/>'],["set","설정",'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>']];
+function draw(top){document.documentElement.className=S.size;$("#m").innerHTML=V[tab]();$("#n").innerHTML="<div>"+TAB.map(([k,l,i])=>`<button data-t="${k}" ${k==tab?'aria-current="page"':""}>${IC(i)}${l}</button>`).join("")+"</div>";if(top)scrollTo(0,0);const c=$(".months [aria-current]");if(c)c.parentNode.scrollLeft=c.offsetLeft-140}
+function toggle(d){if(S.done[d])delete S.done[d];else S.done[d]=1;save()}
+async function give(name,text,type){const f=new File([text],name,{type});try{if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+document.addEventListener("click",e=>{const rb=e.target.closest("#rd button");if(rb){const q=rb.dataset;if(q.rv)openR(R.k,+q.rv);else if(q.rk)openR(+q.rk,R.v);else if(q.r=="re")drawR();else if(q.r=="x")history.back();else if(q.r=="done"){const was=S.done[day];S.done[day]=1;save();history.back();if(!was)setTimeout(()=>{$(".hero").classList.add("pop");scrollTo(0,0)},80)}return}
+ const o=e.target.closest("[data-o]");if(o&&APPKEY){e.preventDefault();openR(+o.dataset.i,+o.dataset.v);return}if(o){S.opened[o.dataset.o]=1;save();o.parentNode.querySelector("i").textContent="펼쳐 봄";return}
+ const b=e.target.closest("button");if(!b)return;const x=b.dataset;
+ if(x.t){if(x.t=="day")day=today();if(x.t=="table")mon=+day.slice(0,2);tab=x.t;draw(1)}
+ else if(x.go){day=x.go;tab="day";draw(1)}
+ else if(x.m){mon=+x.m;draw()}
+ else if(x.c){toggle(x.c);draw()}
+ else if("s" in x){S.size=x.s;save();draw()}
+ else if(x.a=="hide"){hide=true;draw()}
+ else if(x.a=="done"){toggle(day);draw();if(S.done[day])$(".hero").classList.add("pop"),scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+ else if(x.a=="exp")give("성경통독_백업.json",JSON.stringify(S),"application/json");
+ else if(x.a=="txt"){let t="2027년 성경통독 묵상 기록\n";DAYS.forEach((d,i)=>{if(S.notes[d])t+=`\n${md(d)} ${PLAN[d]}\n${S.notes[d]}\n`;const m=+d.slice(0,2);if((!DAYS[i+1]||+DAYS[i+1].slice(0,2)!=m)&&S.thanks[m])t+=`\n${m}월 은혜와 감사의 제목\n${S.thanks[m]}\n`});give("성경통독_묵상기록.txt",t,"text/plain")}
+ else if(x.a=="pick")$("#imp").click()});
+document.addEventListener("input",e=>{const x=e.target;if(x.dataset.k){if(x.value)S[x.dataset.k][x.dataset.i]=x.value;else delete S[x.dataset.k][x.dataset.i];save()}if(x.id=="nm"){S.name=x.value;save()}if(x.id=="gr"){S.group=x.value;save()}});
+document.addEventListener("change",async e=>{if(e.target.id!="imp"||!e.target.files[0])return;try{const o=JSON.parse(await e.target.files[0].text());if(!o||!o.done||!o.notes)throw 0;if(confirm("지금 기록을 지우고 백업 파일의 기록으로 바꿀까요?")){S=clean(o);save();draw();say("백업을 불러왔습니다.")}}catch(_){say("통독 백업 파일이 아닙니다. 다른 파일을 골라 주세요.")}e.target.value=""});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&today()!=last){const was=last;last=today();if(tab=="day"&&day==was&&!R&&document.activeElement.tagName!="TEXTAREA"){day=last;draw(1)}}});
+if("serviceWorker" in navigator&&web)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+draw();
+</script></body></html>
