@@ -214,7 +214,7 @@ set(){const k=gday(today());tone(k);return`<header class="hero s">${scene(k,.8)}
  <h2>글자 크기</h2><div class="seg">${[["","보통"],["big","크게"],["huge","아주 크게"]].map(([v,l])=>`<button data-s="${v}" aria-pressed="${S.size==v}">${l}</button>`).join("")}</div>
  <h2>기록 백업</h2><p>기록은 이 휴대폰에만 저장됩니다. 앱을 지우면 기록도 지워지니 가끔 백업하세요.</p><button class="btn" data-a="exp">백업 파일 저장</button><button class="btn" data-a="pick">백업 파일 불러오기</button><input type="file" id="imp" accept=".json,application/json" hidden><button class="btn" data-a="txt">묵상 기록 내보내기</button>
  <h2>아이폰에 설치하기</h2><ol><li>받은 주소를 Safari에서 엽니다.</li><li>공유 버튼을 누릅니다.</li><li>‘홈 화면에 추가’를 누릅니다.</li></ol>
- <h2>안내</h2><p>개역개정은 대한성서공회 성경플랫폼으로, 새번역은 YouVersion 성경(bible.com)으로 연결됩니다. 현대인의 성경과 NIV는 ${APPKEY?"사용 승인이 된 경우 앱 안에서, 아니면 ":""}YouVersion에서 열립니다. 본문을 읽을 때는 인터넷이 필요하고, 통독표와 묵상 기록은 인터넷 없이도 쓸 수 있습니다.</p><p class="soft">개인이 만든 비공식 앱이며 대한성서공회, Biblica, YouVersion과 관련이 없습니다. 입력한 기록은 앱 밖으로 전송되지 않습니다.</p></div>`}};
+ <h2>안내</h2><p>개역개정은 대한성서공회 성경플랫폼으로, 새번역은 YouVersion 성경(bible.com)으로 연결됩니다. 현대인의 성경과 NIV는 ${APPKEY?"사용 승인이 된 경우 앱 안에서, 아니면 ":""}YouVersion에서 열립니다. 본문을 읽을 때는 인터넷이 필요하고, 통독표와 묵상 기록은 인터넷 없이도 쓸 수 있습니다.</p><p class="soft">개인이 만든 비공식 앱이며 대한성서공회, Biblica, YouVersion과 관련이 없습니다. 입력한 기록은 앱 밖으로 전송되지 않습니다.</p><h2>버전</h2><p>${BUILD}</p><button class="btn" data-a="up">새 버전 확인</button></div>`}};
 function tone(k){document.documentElement.style.setProperty("--deep",G[k][5])}
 const TAB=[["day","오늘",'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>'],["table","통독표",'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8V6M16 2.8V6M8 14.5h3M8 17h6"/>'],["prog","진도",'<path d="M5 20v-6M12 20V4M19 20v-9"/>'],["set","설정",'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>']];
 function draw(top){document.documentElement.className=S.size;$("#m").innerHTML=V[tab]();$("#n").innerHTML="<div>"+TAB.map(([k,l,i])=>`<button data-t="${k}" ${k==tab?'aria-current="page"':""}>${IC(i)}${l}</button>`).join("")+"</div>";if(top)scrollTo(0,0);const c=$(".months [aria-current]");if(c)c.parentNode.scrollLeft=c.offsetLeft-140}
@@ -233,11 +233,20 @@ document.addEventListener("click",e=>{const rb=e.target.closest("#rd button");if
  else if(x.a=="done"){toggle(day);draw();if(S.done[day])$(".hero").classList.add("pop"),scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
  else if(x.a=="exp")give("성경통독_백업.json",JSON.stringify(S),"application/json");
  else if(x.a=="txt"){let t="2027년 성경통독 묵상 기록\n";DAYS.forEach((d,i)=>{if(S.notes[d])t+=`\n${md(d)} ${PLAN[d]}\n${S.notes[d]}\n`;const m=+d.slice(0,2);if((!DAYS[i+1]||+DAYS[i+1].slice(0,2)!=m)&&S.thanks[m])t+=`\n${m}월 은혜와 감사의 제목\n${S.thanks[m]}\n`});give("성경통독_묵상기록.txt",t,"text/plain")}
+ else if(x.a=="up")fresher(true);
  else if(x.a=="pick")$("#imp").click()});
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.k){if(x.value)S[x.dataset.k][x.dataset.i]=x.value;else delete S[x.dataset.k][x.dataset.i];save()}if(x.id=="nm"){S.name=x.value;save()}if(x.id=="gr"){S.group=x.value;save()}});
 document.addEventListener("change",async e=>{if(e.target.id!="imp"||!e.target.files[0])return;try{const o=JSON.parse(await e.target.files[0].text());if(!o||!o.done||!o.notes)throw 0;if(confirm("지금 기록을 지우고 백업 파일의 기록으로 바꿀까요?")){S=clean(o);save();draw();say("백업을 불러왔습니다.")}}catch(_){say("통독 백업 파일이 아닙니다. 다른 파일을 골라 주세요.")}e.target.value=""});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&today()!=last){const was=last;last=today();if(tab=="day"&&day==was&&!R&&document.activeElement.tagName!="TEXTAREA"){day=last;draw(1)}}});
-if("serviceWorker" in navigator&&web)navigator.serviceWorker.register("sw.js").catch(()=>{});
+const BUILD="20270101-1246";
+if("serviceWorker" in navigator&&web)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
+/* 앱을 열거나 다시 볼 때 새 버전이 있으면 스스로 새로 고침 */
+async function fresher(ask){if(!web)return;let v;try{const q=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!q.ok)throw 0;v=(await q.text()).trim()}catch(e){if(ask)say("확인하지 못했습니다. 인터넷 연결을 확인해 주세요.");return}
+ if(!/^[\d-]{8,20}$/.test(v)||v==BUILD){if(ask)say("최신 버전입니다.");return}
+ let tried="";try{tried=sessionStorage.getItem("up")}catch(e){}
+ if(!ask&&(tried==v||R||document.activeElement.matches("textarea,input")))return;
+ try{sessionStorage.setItem("up",v)}catch(e){}location.reload()}
+fresher();document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresher()});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 draw();
 if(APPKEY&&navigator.onLine)[86,111].forEach(v=>api(String(v)).catch(e=>{if([401,403,404].includes(e.status))bad[v]=1}));
