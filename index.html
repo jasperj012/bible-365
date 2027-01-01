@@ -176,7 +176,7 @@ const gday=d=>gof(chapters(PLAN[d])[0][0]),full=([b,c])=>`${B[b][1]} ${c}${unit(
 function segs(d){const s=[];chapters(PLAN[d]).forEach(([b,c])=>{const l=s[s.length-1];l&&l[0]==b&&l[2]==c-1?l[2]=c:s.push([b,c,c])});return s}
 function title(d){const s=segs(d),f=x=>x[1]+(x[2]>x[1]?"–"+x[2]:"")+unit(x[0]);return s.length==1?`<small>${B[s[0][0]][1]}</small><small>${f(s[0])}</small>`:s.map(x=>`<small class="m">${B[x[0]][1]} ${f(x)}</small>`).join("")}
 /* 앱 안에서 읽기: config.js에 App Key가 있을 때만 켜집니다 */
-const APPKEY=String(window.YVP_APP_KEY||"").trim(),VER={142:"새번역",111:"NIV"},mem={};let R=null,rq=0;
+const APPKEY=String(window.YVP_APP_KEY||"").trim(),VER={142:"새번역",111:"NIV"},mem={},bad={};let R=null,rq=0;
 async function api(p){if(mem[p])return mem[p];const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);try{const q=await fetch("https://api.youversion.com/v1/bibles/"+p,{headers:{"X-YVP-App-Key":APPKEY,Accept:"application/json"},signal:c.signal});if(!q.ok)throw Object.assign(Error(),{status:q.status});return mem[p]=await q.json()}finally{clearTimeout(tm)}}
 function tidy(h){const src=new DOMParser().parseFromString(h,"text/html").body,ok=/^(DIV|P|SPAN|SUP|B|I|EM|STRONG|BR|TABLE|TBODY|TR|TD|TH|H[1-6])$/;
  const go=(a,b)=>a.childNodes.forEach(n=>{if(n.nodeType==3)b.append(n.data);else if(n.nodeType==1&&!/(^|\s)(yv-n|f|x)(\s|$)/.test(n.className)&&!/^(SCRIPT|STYLE|TEMPLATE|IFRAME|SVG)$/i.test(n.tagName)){if(ok.test(n.tagName)){const e=document.createElement(n.tagName);if(n.className)e.className=n.className;go(n,e);b.append(e)}else go(n,b)}});
@@ -188,7 +188,7 @@ async function drawR(){const{k,v}=R,cs=chapters(PLAN[day]),[b,c]=cs[k],u=B[b][3]
  const x=$("#rd .tx"),foot=`<div lang="ko" style="margin-top:28px">${nx?`<button class="go" data-rk="${k+1}">다음: ${full(nx)}</button>`:`<button class="go" data-r="done">${CK}${S.done[day]?"닫기":"다 읽었어요"}</button>`}</div>`;
  try{const[p,i]=await Promise.all([api(v+"/passages/"+u+"?format=html&include_notes=false"),api(v)]);if(me!=rq)return;const cp=(i.copyright||"").trim()||(i.promotional_content||"").trim();if(!cp||!p.content)throw Error();
   const e=document.createElement("p");e.className="cp";e.textContent=(i.localized_title||VER[v])+"\n"+cp;x.replaceChildren(tidy(p.content),e);x.insertAdjacentHTML("beforeend",foot)}
- catch(e){if(me!=rq)return;const net=!e.status,lim=e.status==429;x.innerHTML=`<div class="er" lang="ko"><p>${!navigator.onLine?"인터넷에 연결되어 있지 않습니다. 연결한 뒤 다시 시도하세요.":lim?"요청이 많아 잠시 막혔습니다. 조금 뒤에 다시 시도하세요.":net?"본문을 불러오지 못했습니다.":VER[v]+" 본문은 지금 앱 안에서 열 수 없습니다."}</p><button class="btn" data-r="re" style="justify-content:center">다시 시도</button><a class="btn" href="https://www.bible.com/bible/${v}/${u}" target="_blank" rel="noopener">YouVersion에서 읽기</a>${foot}</div>`}}
+ catch(e){if(me!=rq)return;const net=!e.status,lim=e.status==429;if([401,403,404].includes(e.status))bad[v]=1;x.innerHTML=`<div class="er" lang="ko"><p>${!navigator.onLine?"인터넷에 연결되어 있지 않습니다. 연결한 뒤 다시 시도하세요.":lim?"요청이 많아 잠시 막혔습니다. 조금 뒤에 다시 시도하세요.":net?"본문을 불러오지 못했습니다.":VER[v]+" 본문은 지금 앱 안에서 열 수 없습니다."}</p>${net?"":`<p class="soft">오류 ${e.status}</p>`}<button class="btn" data-r="re" style="justify-content:center">다시 시도</button><a class="btn" href="https://www.bible.com/bible/${v}/${u}" target="_blank" rel="noopener">YouVersion에서 읽기</a>${foot}</div>`}}
 addEventListener("popstate",shut);
 document.addEventListener("cancel",e=>{if(e.target.id=="rd"){e.preventDefault();history.back()}},true);
 const V={
@@ -220,7 +220,7 @@ function toggle(d){if(S.done[d])delete S.done[d];else S.done[d]=1;save()}
 async function give(name,text,type){const f=new File([text],name,{type});try{if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 document.addEventListener("click",e=>{const rb=e.target.closest("#rd button");if(rb){const q=rb.dataset;if(q.rv)openR(R.k,+q.rv);else if(q.rk)openR(+q.rk,R.v);else if(q.r=="re")drawR();else if(q.r=="x")history.back();else if(q.r=="done"){const was=S.done[day];S.done[day]=1;save();history.back();if(!was)setTimeout(()=>{$(".hero").classList.add("pop");scrollTo(0,0)},80)}return}
- const o=e.target.closest("[data-o]");if(o&&APPKEY){e.preventDefault();openR(+o.dataset.i,+o.dataset.v);return}if(o){S.opened[o.dataset.o]=1;save();o.parentNode.querySelector("i").textContent="펼쳐 봄";return}
+ const o=e.target.closest("[data-o]");if(o&&APPKEY&&!bad[o.dataset.v]){e.preventDefault();openR(+o.dataset.i,+o.dataset.v);return}if(o){S.opened[o.dataset.o]=1;save();o.parentNode.querySelector("i").textContent="펼쳐 봄";return}
  const b=e.target.closest("button");if(!b)return;const x=b.dataset;
  if(x.t){if(x.t=="day")day=today();if(x.t=="table")mon=+day.slice(0,2);tab=x.t;draw(1)}
  else if(x.go){day=x.go;tab="day";draw(1)}
