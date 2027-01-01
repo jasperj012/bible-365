@@ -238,4 +238,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&today()!=
 if("serviceWorker" in navigator&&web)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 draw();
+/* 배포자용 점검: 주소 끝에 ?check */
+if(APPKEY&&new URLSearchParams(location.search).has("check"))(async()=>{const o=[];for(const l of["ko","en"])for(const all of[false,true]){let s;try{const q=await fetch(`https://api.youversion.com/v1/bibles?language_ranges[]=${l}&page_size=*&fields[]=id&fields[]=localized_abbreviation&fields[]=localized_title${all?"&all_available=true":""}`,{headers:{"X-YVP-App-Key":APPKEY}});const j=q.ok&&q.status!=204?await q.json():{data:[]};s=(q.ok?"":"오류 "+q.status+" ")+j.data.map(b=>`${b.id} ${b.localized_abbreviation} ${b.localized_title}`).join("\n")}catch(e){s="연결 실패"}o.push(`[${l=="ko"?"한국어":"영어"}, ${all?"플랫폼 전체":"이 키로 사용 가능"}]\n${s||"없음"}`)}
+ const p=document.createElement("pre");p.style.cssText="white-space:pre-wrap;padding:80px 20px 120px;font:inherit";p.textContent=o.join("\n\n");$("#m").replaceChildren(p)})();
 </script></body></html>
